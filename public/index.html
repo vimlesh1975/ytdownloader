@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Downloader</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </div>
+        <div>
+          <h1>YT Downloader</h1>
+          <p class="subtitle">Video, Audio &amp; Playlist Downloader</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="ytdlp-status" class="pill pill-muted">yt-dlp: checking...</span>
+        <span id="ffmpeg-status" class="pill pill-muted">ffmpeg: checking...</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card input-card">
+        <form id="inspect-form" class="inspect-form">
+          <label for="url-input" class="input-label">
+            YouTube URL, Playlist, or Batch URLs <span class="hint">(one per line for batch)</span>
+          </label>
+          <div class="input-row">
+            <textarea
+              id="url-input"
+              rows="1"
+              placeholder="Paste a YouTube video, playlist URL, or multiple URLs..."
+              spellcheck="false"
+              autocomplete="off"
+              required
+            ></textarea>
+            <div class="input-actions">
+              <button type="button" id="paste-btn" class="btn btn-secondary">Paste</button>
+              <button type="submit" id="inspect-btn" class="btn btn-primary">
+                <span class="btn-text">Inspect</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <p id="inspect-error" class="error-banner hidden"></p>
+      </section>
+
+      <section id="preview-section" class="card preview-card hidden"></section>
+
+      <section class="card queue-card">
+        <div class="queue-header">
+          <div class="queue-title-row">
+            <h2>Downloads</h2>
+            <span id="jobs-count" class="badge">0</span>
+          </div>
+          <div class="queue-controls">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="tab active" data-filter="all">All</button>
+              <button type="button" class="tab" data-filter="active">Active</button>
+              <button type="button" class="tab" data-filter="completed">Completed</button>
+            </div>
+            <button type="button" id="clear-btn" class="btn btn-ghost btn-sm">Clear Finished</button>
+          </div>
+        </div>
+        <div id="downloads-path" class="downloads-path"></div>
+        <div id="jobs-list" class="jobs-list">
+          <div class="empty-state">No downloads yet. Paste a URL above to get started.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
+

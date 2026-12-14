@@ -1,0 +1,16 @@
+{
+  "name": "ytdownloader",
+  "version": "1.0.0",
+  "description": "Local YouTube video & audio downloader web app powered by Node.js, yt-dlp, and ffmpeg",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "setup:yt-dlp": "node scripts/setup-ytdlp.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
+
