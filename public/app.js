@@ -311,6 +311,22 @@ async function startDownload() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to queue download');
+
+    if (!info.isPlaylist) {
+      state.inspected = null;
+      state.selectedEntryIds.clear();
+      urlInput.value = '';
+      urlInput.rows = 1;
+    } else {
+      info.entries = info.entries.filter((e) => !state.selectedEntryIds.has(e.id));
+      state.selectedEntryIds.clear();
+      if (info.entries.length === 0) {
+        state.inspected = null;
+        urlInput.value = '';
+        urlInput.rows = 1;
+      }
+    }
+    renderPreview();
   } catch (err) {
     showError(err.message);
   } finally {
