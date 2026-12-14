@@ -1,7 +1,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { checkDependencies, inspectUrl, isValidHttpUrl } from './ytdlp.js';
 import { DownloadManager } from './downloadManager.js';
@@ -221,7 +221,12 @@ app.post('/api/downloads/:id/reveal', (req, res) => {
   }
 
   if (process.platform === 'win32') {
-    execFile('explorer.exe', [`/select,${resolved}`]);
+    // explorer.exe requires /select, unquoted and only the path quoted
+    spawn('explorer.exe', [`/select,"${resolved}"`], {
+      windowsVerbatimArguments: true,
+      detached: true,
+      stdio: 'ignore',
+    }).unref();
   } else if (process.platform === 'darwin') {
     execFile('open', ['-R', resolved]);
   }
