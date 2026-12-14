@@ -1,5 +1,6 @@
 node_modules/
 downloads/
 data/
+.env
 .DS_Store
 

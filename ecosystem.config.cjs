@@ -13,7 +13,6 @@ module.exports = {
       shutdown_with_message: true,
       env: {
         NODE_ENV: 'production',
-        PORT: 26000,
       },
     },
   ],

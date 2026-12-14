@@ -6,10 +6,18 @@ import { fileURLToPath } from 'node:url';
 import { checkDependencies, inspectUrl, isValidHttpUrl } from './ytdlp.js';
 import { DownloadManager } from './downloadManager.js';
 
+try {
+  process.loadEnvFile();
+} catch {
+  // .env is optional
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
-const downloadsDir = path.join(rootDir, 'downloads');
+const downloadsDir = process.env.DOWNLOADS_DIR
+  ? path.resolve(process.env.DOWNLOADS_DIR)
+  : path.join(rootDir, 'downloads');
 const dataDir = path.join(rootDir, 'data');
 
 const PORT = Number(process.env.PORT) || 26000;
