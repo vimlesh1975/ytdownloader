@@ -33,14 +33,20 @@ export async function checkDependencies() {
   let ffmpegVersion = null;
 
   try {
-    const { stdout } = await execFileAsync(ytdlpPath, ['--version'], { timeout: 10000 });
+    const { stdout } = await execFileAsync(ytdlpPath, ['--version'], {
+      timeout: 10000,
+      windowsHide: true,
+    });
     ytdlpVersion = stdout.trim();
   } catch {
     ytdlpVersion = null;
   }
 
   try {
-    const { stdout } = await execFileAsync(ffmpegPath, ['-version'], { timeout: 10000 });
+    const { stdout } = await execFileAsync(ffmpegPath, ['-version'], {
+      timeout: 10000,
+      windowsHide: true,
+    });
     ffmpegVersion = stdout.split('\n')[0]?.trim() || 'installed';
   } catch {
     ffmpegVersion = null;
@@ -75,6 +81,7 @@ export async function inspectUrl(url) {
   const { stdout, stderr } = await execFileAsync(ytdlpPath, args, {
     maxBuffer: 25 * 1024 * 1024,
     timeout: 45000,
+    windowsHide: true,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
   });
 
